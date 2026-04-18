@@ -125,9 +125,9 @@ astam-review-notes/
 4. **Maintain a mistake log** — Review patterns in your errors
 5. **Track progress** — Use JSON ledger for topic-level accuracy
 
-## References
+## External Resources
 
-- **SOA ASTAM Official Resources:** [SOA Exam ASTAM](https://www.soa.org/exams/exam-astam/)
+- **SOA ASTAM Official Page:** https://www.soa.org/education/exam-req/edu-exam-astam/ — Past Exams, Syllabus, and official updates
 - **Formula sheets:** Included in `references/`
 - **Syllabus:** Spring 2026 in `references/2026-spring-exam-astam-syllabus.md`
 
@@ -137,4 +137,4 @@ This skill is for personal study use. The practice problems generated are origin
 
 ---
 
-**Tip:** This skill works best when you have your own study vault with ASM ASTAM materials, Past Exams, and the Loss Models textbook for cross-referencing.
+**Tip:** For comprehensive study, obtain ASM ASTAM Study Manual, official Past Exams from the SOA website, and the Loss Models textbook separately.

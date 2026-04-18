@@ -6,19 +6,19 @@
 
 ## Reference Materials (ASTAM-specific)
 
-For **`Type = problems`** (and summaries grounded in the syllabus), **prioritize** the vault paths below — full priority table in **SKILL.md → Step 0**.
+For **`Type = problems`** (and summaries grounded in the syllabus), follow this priority order:
 
-1. **`Actuary-Review/Actuary/ASTAM/ASM ASTAM/`** — lessons, notation, drill patterns  
-2. **`Actuary-Review/Actuary/ASTAM/Past Exams/`** — **primary calibration** for **difficulty**, **complexity**, and **multi-part exam structure** (adapt only; never reproduce verbatim)  
-3. **`Actuary-Review/Actuary/ASTAM/Syllabus/`** — **full exam scope** for the topic slice; do not omit syllabus objectives the user’s request implies  
-4. **Medium — textbooks / supplements:**  
-   - **`Actuary-Review/Actuary/ASTAM/Loss Models - From Data to Decisions (Wiley 2019)/`** — Klugman et al.; core theory for severity, aggregate models, estimation, selection, appendices (recursion, discretization)  
-   - **`Actuary-Review/Actuary/ASTAM/极值理论 — ASTAM 22-23 考纲补充/`** — EVT / tail topics aligned to older syllabus gaps  
-5. **Formula cross-check (Medium):** `Actuary-Review/Actuary/CA Formula/`, `Actuary-Review/Actuary/ACTEX Formula/`  
-6. **As needed:**  
-   - **`Actuary-Review/Actuary/Reserving/`** — T6 reserving  
-   - **`Actuary-Review/Actuary/Pricing/`** — T6 ratemaking  
-   - **Any other subfolder under `Actuary-Review/Actuary/ASTAM/`** not listed above (e.g. **`ASTAM CA/`**, future manuals) when the reading or task requires it
+### High Priority
+- **Past Exams** — Use `@past-exams/` folder for **primary calibration** of **difficulty**, **complexity**, and **multi-part exam structure** (adapt only; never reproduce verbatim)
+- **[@references/2026-spring-exam-astam-syllabus.md](2026-spring-exam-astam-syllabus.md)** — **full exam scope** for the topic slice; do not omit syllabus objectives the user's request implies
+
+### Medium Priority
+- **[@references/astam-formula-sheet.md](astam-formula-sheet.md)** — CA Formula Sheet (reference)
+- **[@references/astam-actex-formula-sheet.md](astam-actex-formula-sheet.md)** — ACTEX Formula Sheet (reference)
+
+### As Needed
+- Search online for relevant practice problems and examples from standard actuarial textbooks (e.g., Loss Models, ASM ASTAM Study Manual)
+- Cross-reference with official SOA materials and past exam solutions
 
 ## Step 1 — Topic identification
 
@@ -53,7 +53,7 @@ From **Topic / Input** (screenshot description, keyword, lecture ref, summary re
 - **Attribution:** every large question cites ASM lesson + example ID (from actual file, not memory) and/or Past Exam sitting, or states *Original (T# …)*. Never copy verbatim.
 - **Difficulty:** **Floor Medium+** for ordinary items. Label **`[Hard]`** on **roughly 20–25%** of **large questions** (user norm **~1/5–1/4**); count includes MCQ and WA sets (e.g. **3 of 12**, **2 of 8**). **Spread** hard items through the set when natural—do not default to “only **Q#** last is Hard” unless the user asks. Each hard question: `## Question *n* … — **[Hard]**`.
 - **Points:** ~**10** per large question unless mirroring a specific exam item; show point split.
-- **Knowledge highlights (mandatory):** **[reference-knowledge-highlights.md](reference-knowledge-highlights.md)**. **Default `answers: no`:** spoiler-free blockquote on **`…-Problems.md`** after each large question (`Knowledge highlights (study guide — no answers)`). With **`answers: yes`** (WA or appended solutions): highlights after solutions. When grading, highlights appear in Mistakes §2.
+- **Knowledge highlights (mandatory):** **[references/reference-knowledge-highlights.md](reference-knowledge-highlights.md)**. **Default `answers: no`:** spoiler-free blockquote on **`…-Problems.md`** after each large question (`Knowledge highlights (study guide — no answers)`). With **`answers: yes`** (WA or appended solutions): highlights after solutions. When grading, highlights appear in Mistakes §2.
 
 **`answers`:**
 
@@ -74,9 +74,9 @@ Output **`T#-…-Problems-Mistakes.md`** with **English `##` titles** and **four
 1. **`## 1. Score and summary`** — totals, per-subpart table, quick wrong list, **🚩 收藏速查** (flagged subparts regardless of correctness).
 2. **`## 2. Wrong / blank — questions, options, and solutions`** — For **each** large question with **≥1 wrong, blank, or 🚩-flagged** subpart: paste **full original large-question stem + all subpart prompts + all A–E** (✅/❌/⚠️/🚩 legend once at top of §2). **All** subparts get a solution note (wrong → **【详析】**; correct → brief 解题思路; 🚩-flagged correct → full depth). **Language:** **中英双语** — narrative Chinese + every key concept/term in **Chinese + English** (see SKILL.md Mistakes language rule). Per-question **Knowledge highlights** blockquote after all subparts. **Self-contained:** the reader should **not** need to open the Problems file. **精简 / minimal:** skip full restatement only for fully-correct + zero-🚩 questions (SKILL **§2 density**).
 3. **`## 2b. Bookmarked (correct) — review notes`** — 🚩-flagged correct subparts whose parent question had **no** wrong/blank subparts (so it was not shown in §2). Include full stem + subpart prompt + 解题思路 + Knowledge highlights. If all flagged-correct subparts already appeared in §2, state so.
-4. **`## 3. Key takeaways and further reading`** — summary table + links under `Actuary-Review/Actuary/ASTAM/`. Include 🚩-flagged topics even if correct.
+4. **`## 3. Key takeaways and further reading`** — summary table + reference to [@references/2026-spring-exam-astam-syllabus.md](2026-spring-exam-astam-syllabus.md). Include 🚩-flagged topics even if correct.
 
-**Analytics:** After scoring, **append** to **`Actuary-Review/ASTAM-Practice-Data.json`** (`gradedSessions`) and **refresh** **`Actuary-Review/ASTAM-Practice-Dashboard.md`** in the **same edit** (SKILL **atomic update checklist**). When adding a **new** practice stem file, append `problemSets` there too. See **SKILL.md → Practice analytics** and JSON **`_gradedSessionShapeGuide`** + live examples `gs-2026-t2-*`.
+**Analytics:** After scoring, maintain practice data in a local JSON file (e.g., `ASTAM-Practice-Data.json`) to track progress. Update your study dashboard if you maintain one. See **SKILL.md → Practice analytics** for guidance.
 
 ### Type = mistakes
 

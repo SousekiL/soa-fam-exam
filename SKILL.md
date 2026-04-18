@@ -162,3 +162,5 @@ Maintain in `Actuary-Review/`:
 - [references/reference-knowledge-highlights.md](references/reference-knowledge-highlights.md) — Templates, pitfall bank by T1–T6
 - [references/reference-astam-generation.md](references/reference-astam-generation.md) — Full generation rules, grading procedures
 - [references/2026-spring-exam-astam-syllabus.md](references/2026-spring-exam-astam-syllabus.md) — Official SOA ASTAM Spring 2026 syllabus
+- [references/astam-formula-sheet.md](references/astam-formula-sheet.md) — CA Formula Sheet (reference)
+- [references/astam-actex-formula-sheet.md](references/astam-actex-formula-sheet.md) — ACTEX Formula Sheet (reference)

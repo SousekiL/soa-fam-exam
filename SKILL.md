@@ -1,31 +1,26 @@
 ---
 name: astam-review-notes
 description: >-
-  SOA ASTAM exam prep using Actuary-Review/Actuary as primary reference.
-  Use when the user works in Actuary-Review, asks for ASTAM/STAM prep,
-  practice problems, topic summaries, mistake logs, or syllabus-based progress tracking.
+  SOA ASTAM exam prep skill for generating practice problems, summaries, and mistake logs.
+  Use when the user asks for ASTAM/STAM prep, practice problems, topic summaries, 
+  mistake logs, or syllabus-based progress tracking.
   Supports: summaries (Chinese + English terms), MCQ problems (5 options A–E),
   written-answer problems, mistake logs with error tagging, and progress analytics.
 ---
 
-# Actuary-Review — ASTAM Skill
+# ASTAM Review Notes Skill
 
 ## When this applies
 
-Use this skill whenever work touches **`Actuary-Review/`** or the user asks for **ASTAM** / **STAM**-style **summary**, **problems**, **solutions**, or **mistake** content.
+Use this skill when the user asks for **ASTAM** / **STAM**-style **summary**, **problems**, **solutions**, or **mistake** content for SOA exam preparation.
 
-## Step 0 — Load context from the knowledge base
+## Overview
 
-Before generating content, **consult material under** `Actuary-Review/Actuary/`. Priority order for `Type = problems`:
-
-| Priority | Path | Use for |
-|----------|------|---------|
-| **Highest** | `Actuary-Review/Actuary/ASTAM/ASM ASTAM/` | Lesson alignment, drill structure, notation |
-| **Highest** | `Actuary-Review/Actuary/ASTAM/Past Exams/` | **Difficulty/complexity calibration** — match released ASTAM items (adapt only; never copy verbatim) |
-| High | `Actuary-Review/Actuary/ASTAM/Syllabus/` | **Exam scope:** learning objectives, weights, readings |
-| Medium | `Actuary-Review/Actuary/ASTAM/Loss Models - From Data to Decisions (Wiley 2019)/` | Official syllabus text: severity, aggregate models, coverage mods, estimation |
-| Medium | `Actuary-Review/Actuary/ASTAM/极值理论 — ASTAM 22-23 考纲补充/` | EVT / tail risk |
-| As needed | `Actuary-Review/Actuary/Reserving/`, `Pricing/` | T6 topics |
+This skill generates exam preparation materials following SOA ASTAM syllabus standards:
+- **Topic coverage:** T1–T6 syllabus areas
+- **Format:** MCQ (5 options A–E) or written-answer (WA)
+- **Language:** Problems in English, summaries/mistakes in Chinese + English
+- **Difficulty:** Medium+ default, ~20–25% Hard questions
 
 ## Syllabus topic codes (T1–T6)
 
@@ -37,24 +32,6 @@ Before generating content, **consult material under** `Actuary-Review/Actuary/`.
 | **T4** | Construction and Selection of Parametric Models | 14–24% |
 | **T5** | Credibility | 10–20% |
 | **T6** | Pricing and Reserving | 18–28% |
-
-## Where to write outputs
-
-- **Default folder:** `Actuary-Review/`
-- After adding/renaming/deleting notes, **update** `Actuary-Review/README.md`
-
-## File naming convention
-
-```
-T{n}[-{k}]-{ShortTopicSlug}-{Kind}.md
-```
-
-- `n`: 1–6 (topic code)
-- `k` (optional): review-order index for multiple sheets on same topic
-- `ShortTopicSlug`: kebab-case English hint (e.g., `severity`, `aggregate-recursion`, `buhlmann`)
-- `Kind`: `Summary` | `Problems` | `Solutions` | `Mistakes`
-
-**Examples:** `T2-1-aggregate-iii-Problems.md`, `T5-2-buhlmann-Summary.md`
 
 ## User parameters
 
@@ -102,6 +79,19 @@ T{n}[-{k}]-{ShortTopicSlug}-{Kind}.md
 - **Reasoning depth:** ≥2 non-formulaic subparts per large question
 - **Comparison/judgment:** ~1/3 of all subparts should ask "Which / Determine / State with reasons"
 
+## File naming convention
+
+```
+T{n}[-{k}]-{ShortTopicSlug}-{Kind}.md
+```
+
+- `n`: 1–6 (topic code)
+- `k` (optional): review-order index for multiple sheets on same topic
+- `ShortTopicSlug`: kebab-case English hint (e.g., `severity`, `aggregate-recursion`, `buhlmann`)
+- `Kind`: `Summary` | `Problems` | `Solutions` | `Mistakes`
+
+**Examples:** `T2-1-aggregate-iii-Problems.md`, `T5-2-buhlmann-Summary.md`
+
 ## Knowledge highlights
 
 After every question, append a blockquote:
@@ -113,34 +103,17 @@ After every question, append a blockquote:
 > - **易错点 / Common pitfalls:** [exam-style confusions]
 ```
 
-**For detailed templates and T1–T6 pitfall bank, see:** [references/reference-knowledge-highlights.md](references/reference-knowledge-highlights.md)
+## Reference materials (in skill)
 
-**For official ASTAM syllabus (Spring 2026), see:** [references/2026-spring-exam-astam-syllabus.md](references/2026-spring-exam-astam-syllabus.md)
+| File | Description |
+|------|-------------|
+| [references/2026-spring-exam-astam-syllabus.md](references/2026-spring-exam-astam-syllabus.md) | Official SOA ASTAM Spring 2026 syllabus with T1–T6 learning outcomes |
+| [references/reference-knowledge-highlights.md](references/reference-knowledge-highlights.md) | Templates and T1–T6 pitfall bank |
+| [references/reference-astam-generation.md](references/reference-astam-generation.md) | Full generation rules, MCQ/WA templates, grading procedures |
+| [references/astam-formula-sheet.md](references/astam-formula-sheet.md) | CA Formula Sheet (reference) |
+| [references/astam-actex-formula-sheet.md](references/astam-actex-formula-sheet.md) | ACTEX Formula Sheet (reference) |
 
-## Detailed generation rules
-
-**For complete rules including:**
-- MCQ/WA mistake log templates
-- Grading procedures
-- Error type taxonomy (`concept`, `formula`, `setup`, `calc`, `misread`)
-- Numeric verification guidelines
-- ASM example alignment requirements
-
-**See:** [references/reference-astam-generation.md](references/reference-astam-generation.md)
-
-## Practice analytics (JSON ledger + Dashboard)
-
-Maintain in `Actuary-Review/`:
-
-| File | Role |
-|------|------|
-| `ASTAM-Practice-Data.json` | Source of truth: syllabusBranches, topicTotals, problemSets[], gradedSessions[] |
-| `ASTAM-Practice-Dashboard.md` | English rollup by topic; update whenever JSON changes |
-
-**Atomic update checklist:**
-1. Edit `ASTAM-Practice-Data.json`
-2. **Immediately** update `ASTAM-Practice-Dashboard.md`
-3. Never leave dashboard stale
+> **Note:** This skill generates content based on the SOA ASTAM syllabus and standard actuarial references. For best results, the user should have their own vault with ASM ASTAM materials, Past Exams, and Loss Models textbook for cross-referencing.
 
 ## End-of-task checklist
 
@@ -151,16 +124,11 @@ Maintain in `Actuary-Review/`:
 - [ ] ~20–25% of large questions labeled `[Hard]`
 - [ ] 🚩 bookmark placed correctly (after question, before A)
 - [ ] MCQ: correct A–E labels balanced; numeric verification done
-- [ ] New problems/Mistakes: JSON + Dashboard updated
 - [ ] Hidden `<!-- astam: t#-x -->` comments for syllabus mapping
-- [ ] `Actuary-Review/README.md` updated if files changed
 - [ ] Math: inline `$...$`, display `$$...$$` standalone only
 
 ---
 
-**Reference files:**
-- [references/reference-knowledge-highlights.md](references/reference-knowledge-highlights.md) — Templates, pitfall bank by T1–T6
-- [references/reference-astam-generation.md](references/reference-astam-generation.md) — Full generation rules, grading procedures
-- [references/2026-spring-exam-astam-syllabus.md](references/2026-spring-exam-astam-syllabus.md) — Official SOA ASTAM Spring 2026 syllabus
-- [references/astam-formula-sheet.md](references/astam-formula-sheet.md) — CA Formula Sheet (reference)
-- [references/astam-actex-formula-sheet.md](references/astam-actex-formula-sheet.md) — ACTEX Formula Sheet (reference)
+**See also:**
+- [README.md](README.md) — How to use this skill
+- [references/reference-astam-generation.md](references/reference-astam-generation.md) — Detailed templates and grading procedures

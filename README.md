@@ -12,7 +12,7 @@
 | 官方样题（优先） | [[library/Past Exams/README|library/Past Exams/]] |
 | ASM 分课 | [[library/ASM FAM/README|library/ASM FAM/]] |
 
-Cursor 技能：**`fam-review-notes`**（`_Actuary/.cursor/skills/fam-review-notes/SKILL.md`）。
+Cursor / Claude 技能：**`fam-review-notes`**（[`.cursor/skills/fam-review-notes/SKILL.md`](.cursor/skills/fam-review-notes/SKILL.md)）。
 
 ---
 
@@ -22,4 +22,4 @@ Cursor 技能：**`fam-review-notes`**（`_Actuary/.cursor/skills/fam-review-not
 
 **Read-only reference library:** syllabus and official samples under `Exams-FAM/library/`; ASM manual split under `Exams-FAM/library/ASM FAM/`.
 
-**Cursor skill:** `fam-review-notes`.
+**Cursor / Claude skill:** `fam-review-notes` — [`.cursor/skills/fam-review-notes/SKILL.md`](.cursor/skills/fam-review-notes/SKILL.md).

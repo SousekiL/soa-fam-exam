@@ -1,0 +1,5 @@
+.DS_Store
+**/.DS_Store
+
+# OCR scratch PDFs (source markdown is tracked separately)
+library/.ocr-work/

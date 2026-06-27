@@ -1,0 +1,17 @@
+{
+  "_ledgerNote": "Agent-maintained. Keep in sync with FAM-Practice-Dashboard.md. Syllabus: actuarial-library/FAM/2026-07-fam-syllabus.md (update season when SOA publishes a new file). Topic keys T1–T10 match SOA syllabus numbering (Topic 1 … Topic 10).",
+  "_gradedSessionShapeGuide": "Same field semantics as ASTAM ledger (see Exams-ASTAM/exercise/ASTAM-Practice-Data.json): problemSets[], gradedSessions[], topicTotals, subBranchTotals; subBranchBreakdown / questionBranchMap / subBranchScoringMode for overlapping items.",
+  "version": 1,
+  "lastUpdated": "2026-04-23",
+  "problemSets": [
+    {
+      "file": "T1-coverages-reinsurance-Problems.md",
+      "topic": "T1",
+      "subBranchIds": ["t1-b", "t1-c", "t1-d", "t1-e"],
+      "count": 5,
+      "dateCreated": "2026-04-23",
+      "notes": "Stems only; Key not yet created."
+    }
+  ],
+  "gradedSessions": []
+}
